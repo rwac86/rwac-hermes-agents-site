@@ -1,15 +1,19 @@
-# Hermes AI Employees Landing Page
+# RWAC AI Employees Landing Page
 
-Premium animated landing page for Hermes agents as 24/7 AI employees focused on content and lead generation systems.
+Premium animated landing page for RWAC's managed AI employee service: Hermes Agent-powered systems for repeatable business workflows.
+
+## Positioning
+
+RWAC helps define, configure, deploy and maintain persistent AI employee systems. The agent performs recurring operational work such as research, monitoring, drafting, triage, reporting and preparation within configured tool access and human approval boundaries.
 
 ## Includes
 
-- Animated monochrome background
-- Hermes logo usage
-- Responsive landing page
-- Content and lead-gen offer copy
-- Firecrawl competitor-intelligence positioning
-- Book-a-call CTA
+- Animated monochrome background and agent runtime console
+- Hermes Agent logo usage
+- Responsive static HTML/CSS/JS implementation
+- Managed-service lifecycle and practical example agents
+- Open Graph/social metadata
+- Book/discovery CTA via `aiemployee@rwac.net`
 
 ## Local preview
 

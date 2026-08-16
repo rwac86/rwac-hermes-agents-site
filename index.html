@@ -4,8 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Hermes agents as 24/7 AI employees for content, lead generation, competitor intelligence, ads, clips, and social growth systems." />
-  <title>Hermes AI Employees — 24/7 Content & Lead Gen Systems</title>
+  <meta name="description" content="RWAC builds managed AI employee systems powered by Hermes Agent: persistent, tool-connected workflows that research, monitor, prepare and execute approved recurring work." />
+  <link rel="canonical" href="https://rwac86.github.io/rwac-hermes-agents-site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rwac86.github.io/rwac-hermes-agents-site/" />
+  <meta property="og:title" content="RWAC AI Employees — Managed Hermes Agent Systems" />
+  <meta property="og:description" content="Turn repeatable business workflows into always-on AI operations with persistent context, connected tools, schedules and human approval boundaries." />
+  <meta property="og:image" content="https://rwac86.github.io/rwac-hermes-agents-site/assets/hermes-logo-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RWAC AI Employees — Managed Hermes Agent Systems" />
+  <meta name="twitter:description" content="Managed AI employee systems powered by Hermes Agent for recurring research, monitoring, preparation and approved operations." />
+  <title>RWAC AI Employees — Managed Hermes Agent Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,7 +92,22 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     button, input { font: inherit; }
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: 16px;
+      z-index: 100;
+      transform: translateY(-160%);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: #050505;
+      font-weight: 650;
+      transition: transform .2s var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     .noise {
       position: fixed;
@@ -278,14 +302,14 @@
 
     .proof-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       margin-top: 36px;
-      max-width: 760px;
+      max-width: 100%;
     }
 
     .proof {
-      min-height: 108px;
+      min-height: 126px;
       padding: 16px;
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -473,7 +497,7 @@
 
     .capability-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -491,8 +515,8 @@
       background: radial-gradient(circle at 80% 0%, rgba(255,255,255,.08), transparent 34%);
     }
 
-    .capability:nth-child(4n) { border-right: 0; }
-    .capability:nth-child(n+5) { border-bottom: 0; }
+    .capability:nth-child(5n) { border-right: 0; }
+    .capability:nth-child(n+6) { border-bottom: 0; }
     .capability::after {
       content: attr(data-index);
       position: absolute;
@@ -506,6 +530,7 @@
     .capability h3 { margin: 0; font-size: 22px; line-height: 1.08; letter-spacing: -.045em; font-weight: 650; max-width: 220px; }
     .capability p { margin: 18px 0 0; color: rgba(247,247,242,.58); font-size: 14px; line-height: 1.5; }
     .capability .tag { position: absolute; left: 24px; bottom: 22px; color: rgba(247,247,242,.42); font: 500 11px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .capability-note { margin-top: 18px; color: rgba(247,247,242,.50); font-size: 13px; line-height: 1.5; max-width: 760px; }
 
     .system-panel {
       position: relative;
@@ -656,17 +681,17 @@
 
     .footer-inner { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-top: 24px; }
 
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal { opacity: 1; transform: none; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 980px) {
       .hero-grid, .section-head, .system-panel, .booking-grid { grid-template-columns: 1fr; }
       .agent-console { min-height: 610px; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .capability-grid { grid-template-columns: repeat(2, 1fr); }
+      .capability:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .capability:nth-child(2n) { border-right: 0; }
-      .capability:nth-child(4n) { border-right: 0; }
-      .capability:nth-child(n+5) { border-bottom: 1px solid var(--line); }
-      .capability:nth-child(n+7) { border-bottom: 0; }
+      .capability:nth-last-child(-n+2) { border-bottom: 0; }
       .motion-board { border-left: 0; border-top: 1px solid rgba(0,0,0,.10); }
       .nav-links { display: none; }
     }
@@ -694,22 +719,23 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <div class="noise" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="Hermes AI Employees home">
-        <span class="brand-mark"><img src="assets/hermes-logo.png" alt="Hermes logo" /></span>
-        <span class="brand-copy"><strong>Hermes AI Employees</strong><span>RWAC systems</span></span>
+        <span class="brand-mark"><img src="assets/hermes-logo-512.png" alt="Hermes logo" /></span>
+        <span class="brand-copy"><strong>RWAC AI Employees</strong><span>managed systems</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#outputs">Outputs</a>
-        <a href="#system">System</a>
-        <a href="#intel">Competitor intel</a>
-        <a href="#book">Book a call</a>
+        <a href="#examples">Examples</a>
+        <a href="#system">How it works</a>
+        <a href="#principles">Principles</a>
+        <a href="#book">Discovery call</a>
       </nav>
-      <a class="btn btn-primary" href="#book">Book a call</a>
+      <a class="btn btn-primary" href="#book">Design my AI employee</a>
     </div>
   </header>
 
@@ -717,21 +743,23 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow"><span class="pulse-dot"></span> 24/7 AI employees for growth teams</div>
-          <h1>Content and lead gen systems that work while you sleep.</h1>
-          <p class="hero-copy">We build Hermes agents that operate like always-on AI employees: researching competitors, turning market signals into content, producing social assets, and feeding your pipeline with campaigns that keep shipping.</p>
+          <div class="eyebrow"><span class="pulse-dot"></span> Managed AI operations powered by Hermes Agent</div>
+          <h1>AI employees that keep repeatable work moving.</h1>
+          <p class="hero-copy">RWAC designs, deploys and manages Hermes-based agent systems around real business workflows: recurring research, monitoring, drafting, triage, preparation and approved operations that should not depend on someone remembering to prompt an AI every day.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#book">Book a call</a>
-            <a class="btn btn-ghost" href="#outputs">See what agents create</a>
+            <a class="btn btn-primary" href="#book">Design my AI employee</a>
+            <a class="btn btn-ghost" href="#examples">See practical examples</a>
           </div>
-          <div class="proof-strip" aria-label="Capabilities summary">
-            <div class="proof"><b>24/7</b><span>Autonomous research, content production, and campaign iteration.</span></div>
-            <div class="proof"><b>Multi‑format</b><span>Carousels, Reels, clips, ads, scripts, posts, and video briefs.</span></div>
-            <div class="proof"><b>Firecrawl</b><span>Competitor scraping to find what is already working in your market.</span></div>
+          <div class="proof-strip" aria-label="Operating principles">
+            <div class="proof"><b>Persistent context</b><span>Memory, rules and workflow state carry forward between runs.</span></div>
+            <div class="proof"><b>Scheduled runs</b><span>Agents operate on cadence or relevant triggers, not ad-hoc prompting.</span></div>
+            <div class="proof"><b>Tool-connected</b><span>Capabilities depend on the approved tools, data and permissions configured.</span></div>
+            <div class="proof"><b>Approval gates</b><span>Humans stay in control of external or consequential actions.</span></div>
+            <div class="proof"><b>Managed system</b><span>RWAC configures, monitors and refines the operation as needs evolve.</span></div>
           </div>
         </div>
 
-        <aside class="agent-console" aria-label="Animated Hermes agent console">
+        <aside class="agent-console" aria-label="Animated Hermes agent runtime console">
           <div class="console-top">
             <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="console-title">HERMES_AGENT_RUNTIME</div>
@@ -739,58 +767,62 @@
           <div class="console-body">
             <div class="logo-orbit">
               <span class="orbit-ring" aria-hidden="true"></span>
-              <img src="assets/hermes-logo.png" alt="Hermes logo mark" />
+              <img src="assets/hermes-logo-512.png" alt="Hermes Agent logo mark" />
             </div>
             <div class="workflow">
-              <div class="task-row"><div class="task-icon">01</div><div><strong>Scrape winning competitor angles</strong><span>Firecrawl monitors landing pages, ads, content, and offers.</span></div><div class="status">RUNNING</div></div>
-              <div class="task-row"><div class="task-icon">02</div><div><strong>Generate content briefs</strong><span>Hooks, scripts, carousel outlines, and YouTube structures.</span></div><div class="status">QUEUED</div></div>
-              <div class="task-row"><div class="task-icon">03</div><div><strong>Produce assets for distribution</strong><span>Instagram carousels, Reels, clips, ads, and social posts.</span></div><div class="status">LIVE</div></div>
-              <div class="task-row"><div class="task-icon">04</div><div><strong>Route leads into follow-up</strong><span>Campaign replies and prospect signals become pipeline tasks.</span></div><div class="status">SYNC</div></div>
-              <div class="task-row"><div class="task-icon">05</div><div><strong>Learn from performance</strong><span>The system compounds around the angles that convert.</span></div><div class="status">LOOP</div></div>
+              <div class="task-row"><div class="task-icon">01</div><div><strong>Check configured sources</strong><span>Inbox, docs, market sources, dashboards or other approved inputs.</span></div><div class="status">SCHEDULED</div></div>
+              <div class="task-row"><div class="task-icon">02</div><div><strong>Research and analyse changes</strong><span>Identify meaningful signals, exceptions, themes and next actions.</span></div><div class="status">RUNNING</div></div>
+              <div class="task-row"><div class="task-icon">03</div><div><strong>Prepare useful outputs</strong><span>Briefings, drafts, reports, repurposing plans or prioritised task lists.</span></div><div class="status">DRAFT</div></div>
+              <div class="task-row"><div class="task-icon">04</div><div><strong>Route for human approval</strong><span>External messages, publishing and sensitive actions pause for review.</span></div><div class="status">REVIEW</div></div>
+              <div class="task-row"><div class="task-icon">05</div><div><strong>Execute approved workflow</strong><span>Follow the configured operating rules, schedules and boundaries.</span></div><div class="status">APPROVED</div></div>
             </div>
           </div>
           <div class="console-footer">
-            <div class="command-line"><span>$</span><span class="typing">hermes run growth_employee --always_on</span><span class="caret"></span></div>
+            <div class="command-line"><span>$</span><span class="typing">hermes run managed_workflow --scheduled</span><span class="caret"></span></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <section id="outputs" class="reveal">
+    <section id="examples" class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Outputs</div><h2>One agent. Many growth assets.</h2></div>
-          <p class="section-copy">Your Hermes employee turns strategy into shipped material — not just prompts or ideas. It can produce the pieces your content and sales machine needs every week.</p>
+          <div><div class="kicker">What this looks like</div><h2>Concrete AI employees for repeatable business work.</h2></div>
+          <p class="section-copy">These are example deployment patterns. The exact outputs depend on the workflow, connected tools, available data and approval permissions agreed for each business.</p>
         </div>
         <div class="capability-grid">
-          <article class="capability" data-index="01"><h3>Instagram carousels</h3><p>Slide-by-slide hooks, story arcs, captions, and design direction for educational or authority-building posts.</p><span class="tag">Social content</span></article>
-          <article class="capability" data-index="02"><h3>Reels and short-form scripts</h3><p>Pattern interrupts, talking points, visual beats, and captions built for fast consumption.</p><span class="tag">Video</span></article>
-          <article class="capability" data-index="03"><h3>YouTube videos and clips</h3><p>Long-form outlines, retention structures, repurposing plans, and clip ideas for every topic.</p><span class="tag">Authority</span></article>
-          <article class="capability" data-index="04"><h3>Ads and offer tests</h3><p>Angles, creatives, copy variants, landing page sections, and testing matrices to iterate faster.</p><span class="tag">Paid growth</span></article>
-          <article class="capability" data-index="05"><h3>Lead magnet systems</h3><p>Build useful assets that turn attention into conversations: audits, checklists, reports, and follow-up flows.</p><span class="tag">Lead gen</span></article>
-          <article class="capability" data-index="06"><h3>Daily posting engine</h3><p>Turn one idea into a week of posts across LinkedIn, Instagram, X, YouTube, and email.</p><span class="tag">Distribution</span></article>
-          <article class="capability" data-index="07"><h3>Competitor intelligence</h3><p>Use Firecrawl to monitor offers, funnels, creative, pages, and messaging that are already getting traction.</p><span class="tag">Research</span></article>
-          <article class="capability" data-index="08"><h3>Human approval loops</h3><p>Keep control of voice and compliance while the agent handles research, drafts, variants, and scheduling prep.</p><span class="tag">Governance</span></article>
+          <article class="capability" data-index="01"><h3>Morning operations agent</h3><p>Reviews calendar, inbox and priority context, then prepares a concise daily briefing with actions and meeting preparation.</p><span class="tag">Briefing</span></article>
+          <article class="capability" data-index="02"><h3>Competitor intelligence agent</h3><p>Monitors selected companies and sources, identifies meaningful changes and produces recurring intelligence reports.</p><span class="tag">Monitoring</span></article>
+          <article class="capability" data-index="03"><h3>Content research agent</h3><p>Researches relevant subjects, surfaces worthwhile angles and prepares drafts or repurposing plans for human approval.</p><span class="tag">Content ops</span></article>
+          <article class="capability" data-index="04"><h3>Lead research agent</h3><p>Researches target accounts or prospects, enriches context and prepares prioritised opportunities or outreach drafts.</p><span class="tag">Research</span></article>
+          <article class="capability" data-index="05"><h3>Operations monitoring agent</h3><p>Watches defined systems, processes or information sources and surfaces exceptions rather than routine noise.</p><span class="tag">Exceptions</span></article>
+          <article class="capability" data-index="06"><h3>Inbox and research triage</h3><p>Classifies incoming information, summarises what matters and routes items into the right review or action queue.</p><span class="tag">Triage</span></article>
+          <article class="capability" data-index="07"><h3>Campaign preparation agent</h3><p>Prepares briefs, copy variants, research notes and asset checklists without implying automatic launch or spend.</p><span class="tag">Preparation</span></article>
+          <article class="capability" data-index="08"><h3>Recurring reports agent</h3><p>Collects configured inputs and produces regular status, market, operations or pipeline reports for review.</p><span class="tag">Reporting</span></article>
+          <article class="capability" data-index="09"><h3>Follow-up preparation agent</h3><p>Drafts suggested follow-ups, context summaries and next-step notes while humans approve actual external communication.</p><span class="tag">Follow-up</span></article>
+          <article class="capability" data-index="10"><h3>Workflow-specific agent</h3><p>Automates other repeatable processes where rules, data sources, tools and approval boundaries can be clearly defined.</p><span class="tag">Custom</span></article>
         </div>
+        <p class="capability-note">RWAC does not sell Robert's time as an hourly content or lead-generation service. RWAC builds and operates the agent system so the recurring work keeps moving.</p>
       </div>
     </section>
 
     <section id="system" class="reveal">
       <div class="wrap system-panel">
         <div class="system-copy">
-          <div class="kicker">Operating system</div>
-          <h2>A premium growth machine, not another chatbot.</h2>
-          <p>Each Hermes employee is built around your offer, your market, and your channels. It remembers context, follows workflows, uses real tools, and produces work inside an approval loop.</p>
+          <div class="kicker">Lifecycle</div>
+          <h2>From repeatable workflow to managed AI operation.</h2>
+          <p>RWAC builds the architecture around Hermes Agent and selected tools: workflow design, integrations, memory, schedules, operating rules and guardrails. Hermes performs the recurring work within those boundaries.</p>
           <div class="timeline">
-            <div class="timeline-item"><i>1</i><div><strong>Map the growth workflow</strong><span>We identify the repeatable tasks that should happen every day: research, ideation, drafting, repurposing, and lead capture.</span></div></div>
-            <div class="timeline-item"><i>2</i><div><strong>Build the Hermes employee</strong><span>The agent gets tools, memory, skills, prompts, and operating rules that match the business process.</span></div></div>
-            <div class="timeline-item"><i>3</i><div><strong>Ship, review, improve</strong><span>Humans approve the important work. The system learns from what performs and compounds over time.</span></div></div>
+            <div class="timeline-item"><i>1</i><div><strong>Map the workflow</strong><span>Identify repetitive work, information sources, required tools, decision points and approval boundaries.</span></div></div>
+            <div class="timeline-item"><i>2</i><div><strong>Build the AI employee</strong><span>Configure Hermes with tools, skills, memory, schedules, operating rules and integrations matched to the job.</span></div></div>
+            <div class="timeline-item"><i>3</i><div><strong>Run automatically</strong><span>The agent performs recurring jobs on schedule or in response to relevant conditions, preparing outputs and routing work.</span></div></div>
+            <div class="timeline-item"><i>4</i><div><strong>Review and improve</strong><span>Humans approve important outputs where needed while RWAC refines the workflow as requirements evolve.</span></div></div>
           </div>
         </div>
-        <div id="intel" class="motion-board" aria-label="Animated content system cards">
-          <div class="asset-card"><span class="asset-label">Firecrawl intel</span><strong>Monitor what competitors are launching.</strong><p>Scrape pages, offers, funnels, lead magnets, ad angles, and content patterns.</p><div class="mini-bars"><i style="--h: 88%"></i><i style="--h: 63%"></i><i style="--h: 72%"></i><i style="--h: 94%"></i><i style="--h: 54%"></i></div></div>
-          <div class="asset-card"><span class="asset-label">Content engine</span><strong>Convert signals into market-ready creative.</strong><p>Carousels, Reels scripts, posts, YouTube briefs, thumbnails, and ads.</p><div class="mini-bars"><i style="--h: 52%"></i><i style="--h: 82%"></i><i style="--h: 49%"></i><i style="--h: 76%"></i><i style="--h: 91%"></i></div></div>
-          <div class="asset-card"><span class="asset-label">Lead gen loop</span><strong>Route attention into booked conversations.</strong><p>Capture demand, create follow-up prompts, and keep campaigns moving.</p><div class="mini-bars"><i style="--h: 69%"></i><i style="--h: 44%"></i><i style="--h: 83%"></i><i style="--h: 61%"></i><i style="--h: 89%"></i></div></div>
+        <div id="principles" class="motion-board" aria-label="Animated managed service cards">
+          <div class="asset-card"><span class="asset-label">Managed service</span><strong>RWAC configures the system; the agent does the recurring work.</strong><p>Workflow design, integrations, schedules, memory and guardrails turn a repeated task into an ongoing operation.</p><div class="mini-bars"><i style="--h: 88%"></i><i style="--h: 63%"></i><i style="--h: 72%"></i><i style="--h: 94%"></i><i style="--h: 54%"></i></div></div>
+          <div class="asset-card"><span class="asset-label">Human control</span><strong>Approval steps are part of the design.</strong><p>Publishing, outreach, spend, sensitive updates and other consequential actions can pause for review.</p><div class="mini-bars"><i style="--h: 52%"></i><i style="--h: 82%"></i><i style="--h: 49%"></i><i style="--h: 76%"></i><i style="--h: 91%"></i></div></div>
+          <div class="asset-card"><span class="asset-label">Tool-connected</span><strong>Capabilities depend on the configured stack.</strong><p>Research, monitoring and preparation improve when the agent has approved access to relevant data sources and tools.</p><div class="mini-bars"><i style="--h: 69%"></i><i style="--h: 44%"></i><i style="--h: 83%"></i><i style="--h: 61%"></i><i style="--h: 89%"></i></div></div>
         </div>
       </div>
     </section>
@@ -798,26 +830,26 @@
     <section class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Why it works</div><h2>Replace scattered AI tasks with an always-on employee.</h2></div>
-          <p class="section-copy">Most teams use AI as a blank text box. Hermes agents are different: they are built around repeatable jobs, tool access, memory, and a clear delivery cadence.</p>
+          <div><div class="kicker">Why it works</div><h2>Stop treating AI like a blank text box.</h2></div>
+          <p class="section-copy">The value is not a one-off prompt. It is a persistent, tool-connected workflow that knows what to check, when to run, what to prepare and when to ask for approval.</p>
         </div>
         <div class="comparison">
           <div class="compare-card">
-            <h3>Generic AI usage</h3>
+            <h3>Ad-hoc AI usage</h3>
             <ul>
-              <li>Starts from scratch every time</li>
-              <li>Depends on whoever remembers to prompt it</li>
-              <li>Disconnected from research and performance data</li>
-              <li>Creates drafts, but rarely complete systems</li>
+              <li>Starts from scratch whenever someone remembers to prompt it</li>
+              <li>Depends on manual context gathering and copy-pasting</li>
+              <li>Produces isolated drafts without an operating cadence</li>
+              <li>Blurs responsibility for review, approval and external action</li>
             </ul>
           </div>
           <div class="compare-card featured">
-            <h3>Hermes employee</h3>
+            <h3>Managed AI employee</h3>
             <ul>
-              <li>Runs on a defined operating cadence</li>
-              <li>Uses tools like Firecrawl to gather real market signals</li>
-              <li>Creates multi-format assets for your content machine</li>
-              <li>Improves through memory, skills, and approval loops</li>
+              <li>Runs around a defined business workflow and schedule</li>
+              <li>Uses persistent context, tools and approved information sources</li>
+              <li>Prepares briefings, research, drafts, reports or next actions</li>
+              <li>Keeps humans in control through explicit approval boundaries</li>
             </ul>
           </div>
         </div>
@@ -828,19 +860,19 @@
       <div class="wrap booking">
         <div class="booking-grid">
           <div>
-            <div class="kicker">Book a call</div>
-            <h2>Want a 24/7 AI employee for your content and lead gen?</h2>
-            <p>Book a strategy call and we’ll map the workflows your Hermes agent should own: competitor research, content production, lead magnet creation, repurposing, ads, and follow-up systems.</p>
+            <div class="kicker">Discovery call</div>
+            <h2>Find one repeatable workflow your AI employee should own.</h2>
+            <p>The first conversation is to identify a valuable recurring workflow, define the inputs and approval boundaries, and decide whether a Hermes-powered managed system is the right fit.</p>
             <div class="hero-actions">
-              <a class="btn btn-dark" href="mailto:aiemployee@rwac.net?subject=Book%20a%20call%20about%20Hermes%20AI%20employees">Book a call</a>
+              <a class="btn btn-dark" href="mailto:aiemployee@rwac.net?subject=Design%20my%20AI%20employee">Design my AI employee</a>
               <a class="btn btn-ghost" style="color:#050505;border-color:rgba(0,0,0,.16);background:rgba(0,0,0,.035)" href="#top">Back to top</a>
             </div>
           </div>
           <div class="booking-card">
-            <label>Strategy call preview</label>
-            <div class="slot"><strong>30-minute growth systems audit</strong><span>We’ll identify the first Hermes employee to build and the growth assets it should ship weekly.</span></div>
-            <div class="slot"><strong>Best fit</strong><span>Creators, agencies, consultants, founders, and B2B teams that need more content and more qualified conversations.</span></div>
-            <a class="btn btn-dark" href="mailto:aiemployee@rwac.net?subject=Book%20a%20call%20about%20Hermes%20AI%20employees">Book a call</a>
+            <label>Discovery call preview</label>
+            <div class="slot"><strong>30-minute automation discovery</strong><span>Pick one repeatable process, map the information sources and decide what the agent should prepare, surface or execute after approval.</span></div>
+            <div class="slot"><strong>Best fit</strong><span>Businesses with recurring research, operations, monitoring, content preparation, lead research or reporting work that can be clearly defined.</span></div>
+            <a class="btn btn-dark" href="mailto:aiemployee@rwac.net?subject=Design%20my%20AI%20employee">Email aiemployee@rwac.net</a>
           </div>
         </div>
       </div>
@@ -849,8 +881,8 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div>Hermes AI Employees by RWAC</div>
-      <div>24/7 content, lead gen, and competitor intelligence systems.</div>
+      <div>RWAC AI Employees powered by Hermes Agent</div>
+      <div>Managed automation for repeatable research, monitoring, preparation and approved operations.</div>
     </div>
   </footer>
 
